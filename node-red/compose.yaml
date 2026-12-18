@@ -1,0 +1,26 @@
+services:
+  red:
+    image: nodered/node-red:5.0.12@sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8
+    restart: unless-stopped
+    init: true
+    entrypoint: ["node", "/usr/src/node-red/node_modules/node-red/red.js"]
+    command: ["--userDir", "/data", "--settings", "/opt/vestigraf/settings.js"]
+    environment:
+      EVIDENCE_GATEWAY_TOKEN: "${EVIDENCE_GATEWAY_TOKEN:?Set EVIDENCE_GATEWAY_TOKEN in .env}"
+    volumes:
+      - ./flows.json:/opt/vestigraf/flows.json:ro
+      - ./settings.cjs:/opt/vestigraf/settings.js:ro
+      - red_state:/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      disable: true
+    networks: [gateway]
+
+networks:
+  gateway:
+    external: true
+    name: "${VESTIGRAF_GATEWAY_NETWORK:-vestigraf_default}"
+
+volumes:
+  red_state:

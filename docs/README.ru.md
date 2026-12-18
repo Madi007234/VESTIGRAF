@@ -46,4 +46,4 @@ JavaScript отвечает за поисковые команды, шлюз Tel
 
 ## Telegram
 
-[Инструкция по запуску через Docker и n8n](telegram-n8n.md#по-русски-запуск). Для своего экземпляра бота нужен токен BotFather. Офлайн-демо работает без Telegram и Docker.
+[Инструкция по запуску через Docker и Node-RED](telegram-node-red.md). Для своего экземпляра бота нужен токен BotFather. Офлайн-демо работает без Telegram и Docker.

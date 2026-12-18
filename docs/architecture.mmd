@@ -25,13 +25,13 @@ config:
     padding: 12
 ---
 flowchart TB
-  accTitle: Open Evidence Workbench architecture
+  accTitle: Vestigraf architecture
   accDescr: Three flows for private Telegram messages, public source search, and offline evidence review.
   subgraph Telegram["01 · Telegram"]
     direction LR
     Chat["Private chat"] <--> TApi["Telegram Bot API"]
     TApi <--> Gateway["JavaScript gateway"]
-    N8n["n8n: poll, search, reply"] --> Gateway
+    Red["Node-RED: poll, search, reply"] --> Gateway
   end
   subgraph Discovery["02 · Public source search"]
     direction LR
@@ -53,7 +53,7 @@ flowchart TB
   classDef entry fill:#233d62,stroke:#6996ce,color:#edf4ff,stroke-width:1.5px
   classDef public fill:#1b403f,stroke:#55a69e,color:#e2fff8,stroke-width:1.5px
   classDef output fill:#352b57,stroke:#9076bc,color:#f3ecff,stroke-width:1.5px
-  class Gateway,N8n entry
+  class Gateway,Red entry
   class Topic,Professional,Research public
   class Bundle output
   classDef python fill:#26334c,stroke:#f4ce62,color:#fff0b5,stroke-width:2.5px

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "a1",
+    "type": "tab",
+    "label": "Vestigraf"
+  },
+  {
+    "id": "b2",
+    "type": "inject",
+    "z": "a1",
+    "name": "Every 30 seconds",
+    "once": true,
+    "onceDelay": 2,
+    "repeat": "30",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payloadType": "date",
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "c3"
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "type": "function",
+    "z": "a1",
+    "name": "Poll, search and reply",
+    "func": "if (context.get('busy')) return\ncontext.set('busy', true)\nlet stage = 'poll'\ntry {\n  const post = global.get('post')\n  const poll = await post(stage, {})\n  if (poll.pending === false) return\n  if (poll.pending !== true || !Number.isSafeInteger(poll.update_id) || poll.update_id < 0) {\n    throw Error()\n  }\n  const body = {update_id: poll.update_id}\n  stage = 'search'\n  const search = await post(stage, body)\n  if (search.ready !== true || search.update_id !== poll.update_id) throw Error()\n  stage = 'reply'\n  const reply = await post(stage, body)\n  if (reply.acknowledged !== true || reply.update_id !== poll.update_id) throw Error()\n  node.log('reply acknowledged')\n} catch {\n  node.warn(stage + ' failed')\n} finally {\n  context.set('busy', false)\n}",
+    "outputs": 0,
+    "x": 420,
+    "y": 100,
+    "wires": []
+  }
+]

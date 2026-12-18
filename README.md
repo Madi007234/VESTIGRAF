@@ -6,13 +6,13 @@
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
 
-[Demo](#run-the-offline-demo) · [Architecture](#architecture) · [Telegram](#use-it-from-telegram-with-n8n) · [Releases](https://github.com/Madi007234/vestigraf/releases)
+[Demo](#run-the-offline-demo) · [Architecture](#architecture) · [Telegram](#use-it-from-telegram-with-node-red) · [Releases](https://github.com/Madi007234/vestigraf/releases)
 
 ## Architecture
 
 ![Mermaid architecture diagram of the private Telegram entry point, public source search, and offline evidence review](docs/architecture.svg)
 
-The JavaScript gateway holds the bot token and n8n coordinates requests. The JavaScript CLI can run searches or build a case report. The independent Python auditor, [tools/audit_bundle.py](tools/audit_bundle.py), rechecks the saved JSON report against the original case and snapshots. Catalog search and Telegram messaging use the network, but analysis, report generation and auditing do not. [Open the diagram](docs/architecture.svg) | [Edit the Mermaid source](docs/architecture.mmd)
+The JavaScript gateway holds the bot token and Node-RED coordinates requests. The JavaScript CLI can run searches or build a case report. The independent Python auditor, [tools/audit_bundle.py](tools/audit_bundle.py), rechecks the saved JSON report against the original case and snapshots. Catalog search and Telegram messaging use the network, but analysis, report generation and auditing do not. [Open the diagram](docs/architecture.svg) | [Edit the Mermaid source](docs/architecture.mmd)
 
 ## Find public material by topic
 
@@ -33,13 +33,11 @@ Without `--offline`, this same command includes the three public catalogs. The a
 
 Search results are leads. Open the original publication yourself, save the material you can cite, then put it into a case for the quote, grouping and integrity checks below. For exact input limits and examples, see [Public search](docs/public-search.md).
 
-## Use it from Telegram with n8n
+## Use it from Telegram with Node-RED
 
-Import the [n8n workflow](workflows/evidence-telegram.json) to run the same topic search from your private Telegram chat. The workflow checks for a new update, runs the search, then sends one reply. It doesn't search Telegram's global history. To include public posts, mount a local public channel export as described in the [Telegram and n8n setup guide](docs/telegram-n8n.md).
+Run the bot privately on your own computer. [Set up Node-RED and Docker](docs/telegram-node-red.md), then try `/start` and `/search public transport`. Node-RED polls for an update, passes the ID to the gateway and asks for one reply. Your Telegram token stays in the gateway, and the bot only answers the paired chat.
 
-[@VestigrafBot](https://t.me/VestigrafBot) is the project owner's private instance, not a hosted demo. To run a copy for yourself, follow the setup guide with your own bot token.
-
-The gateway keeps the bot token out of n8n and accepts one configured private chat. The stack starts locally, not as a hosted service. It needs a real bot token from [BotFather](https://core.telegram.org/bots/tutorial), a paired chat ID and Docker Compose. Do not paste the token into a workflow, commit it, or share it in chat.
+This is not a global Telegram search. It can include a local export of one public channel, as described in the [archive guide](docs/telegram-n8n.md). [n8n remains available as an alternative](docs/telegram-n8n.md), but only run one workflow per bot.
 
 ## Check public professional publications
 
