@@ -1,2 +1,44 @@
-# open-evidence-workbench
-Review public document snapshots offline. Check quotes, group reprints, and export a reproducible evidence report.
+# Open Evidence Workbench
+
+Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
+
+[First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+
+## First run
+
+Install Node.js 22 or later. Download this repository from **Code > Download ZIP**, extract it, and open a terminal in the folder with `package.json`. There are no npm dependencies.
+
+| Task | Windows PowerShell | Linux and macOS |
+|---|---|---|
+| Generate the demo | `npm.cmd run demo` | `npm run demo` |
+| Verify the demo snapshots | `npm.cmd run verify` | `npm run verify` |
+| Run the tests | `npm.cmd test` | `npm test` |
+
+Open `out/demo/report.html` in a browser. Nothing is hosted. The HTML has no scripts or remote assets. The demo uses fictional transport notices and reserved `.example` domains.
+
+The output also includes `report.md`, `report.json` and a SHA-256 `manifest.json`. The demo refuses to overwrite an existing output directory. To rerun it without deleting a report, choose another path:
+
+```sh
+node src/cli.js analyze examples/transit/case.json out/demo-2
+node src/cli.js verify examples/transit/case.json out/demo-2/manifest.json
+```
+
+## What the demo shows
+
+- An official notice and a newsletter reuse the same wording. The report counts them as one source group, not two. Separate meeting notes provide a second group for the platform claim.
+- A station correction contradicts the claim that a ramp opens every day. That claim stays in the queue even though another saved notice supports it.
+- The quote about evening staffing does not appear in the saved document. It is flagged and does not count as support.
+
+## Use your own files
+
+Copy `examples/transit` into a new local folder. Store public text snapshots inside its `sources/` directory, update `case.json`, then run the CLI with that case and a new output path. Record when you saved the document, who published it, and which public address it came from. The examples and [case format](docs/case-format.md) show how to link each claim to the exact words you reviewed.
+
+The tool does not download the URLs, search for people, interrogate systems, or decide whether claims are true. The reviewer gives each quote its stance. A matching hash verifies bytes against an earlier manifest, not authorship or authenticity. Store the original manifest separately if you need a dependable comparison.
+
+## Reused from the existing projects
+
+- [Source Integrity Review](https://github.com/Madi007234/source-integrity-review): the MIT-licensed phrase matcher is included in `src/vendor/`. This project uses reciprocal five-word overlap as one grouping signal. See [third-party notices](THIRD-PARTY-NOTICES.md).
+- [IT Risk Register](https://github.com/Madi007234/it-risk-register): adapted its dated review-queue pattern so overdue claims surface before lower priority items.
+- [Repository Readiness Agent](https://github.com/Madi007234/repository-readiness-agent): adapted its dependency-free test and CI setup, with Windows, Linux and macOS jobs.
+
+Tests cover a real CLI run, reprints, conflicting and missing evidence, exact quote checks, malicious-looking text rendered as text, and integrity mismatches. No network calls are made by the tests.

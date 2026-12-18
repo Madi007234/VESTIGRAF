@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "transit-brief",
+  "title": "Transit bulletin review",
+  "as_of": "2026-06-30",
+  "sources": [
+    {"id":"board","title":"Summer boarding bulletin","publisher":"Municipal Transit Board (fictional)","file":"sources/bulletin.txt","url":"https://transit.example/bulletin","captured":"2026-06-28"},
+    {"id":"reprint","title":"Community newsletter reprint","publisher":"Community Transport Newsletter (fictional)","file":"sources/reprint.txt","url":"https://community.example/issue-4","captured":"2026-06-29"},
+    {"id":"panel","title":"Access panel meeting notes","publisher":"Access Panel (fictional)","file":"sources/accessibility.txt","url":"https://panel.example/minutes","captured":"2026-06-29"},
+    {"id":"operations","title":"Station correction notice","publisher":"Station Operations (fictional)","file":"sources/correction.txt","url":"https://station.example/ramp","captured":"2026-06-30"}
+  ],
+  "claims": [
+    {"id":"platform","text":"The summer shuttle boards at Platform 4.","evidence":[{"source":"board","stance":"supports","quote":"The North Gate shuttle leaves from Platform 4 during the summer timetable."},{"source":"reprint","stance":"supports","quote":"The North Gate shuttle leaves from Platform 4 during the summer timetable."},{"source":"panel","stance":"supports","quote":"For boarding the summer shuttle, independent observers identified Platform 4."}]},
+    {"id":"ramp","text":"The Platform 4 ramp is open every day.","review_by":"2026-06-29","evidence":[{"source":"board","stance":"supports","quote":"The step-free ramp beside Platform 4 remains open during ordinary operating hours."},{"source":"operations","stance":"contradicts","quote":"The ramp beside Platform 4 closes on Sundays while repairs are underway."}]},
+    {"id":"staffing","text":"Help is available after 20:00.","review_by":"2026-07-03","evidence":[{"source":"board","stance":"supports","quote":"Staff assistance after 20:00 is confirmed."}]}
+  ]
+}
