@@ -1,0 +1,82 @@
+name: Publish gateway package
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  ghcr:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Check matching release tag and package version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          version=$(node -p "require('./package.json').version")
+          [[ "$RELEASE_TAG" == "v$version" ]]
+          echo "IMAGE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "IMAGE_NAME=ghcr.io/madi007234/open-evidence-workbench" >> "$GITHUB_ENV"
+      - run: npm test
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - name: Build and exercise each gateway image without network
+        run: |
+          set -euo pipefail
+          for arch in amd64 arm64; do
+            image="workbench-smoke:$arch"
+            docker buildx build --platform "linux/$arch" --file Dockerfile.bot --tag "$image" --load .
+            container=$(docker run --detach --platform "linux/$arch" --network none \
+              -e TELEGRAM_BOT_TOKEN=1:fake_local_test_only -e TELEGRAM_CHAT_ID=1 \
+              -e EVIDENCE_GATEWAY_TOKEN=local-test-gateway-secret "$image")
+            trap 'docker rm -f "$container" >/dev/null' EXIT
+            docker exec "$container" node -e '
+              const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+              (async () => {
+                let response;
+                for (let i=0; i<30; i++) {
+                  try { response = await fetch("http://127.0.0.1:3098/poll",
+                    {method:"POST",body:"{}",signal:AbortSignal.timeout(1000)}); break; }
+                  catch { await sleep(400); }
+                }
+                if (response?.status!==401) throw Error("Unauthorized requests must be rejected.");
+              })().catch(error => {console.error(error.message);process.exitCode=1});
+            '
+            docker rm -f "$container" >/dev/null
+            trap - EXIT
+          done
+      - name: Publish versioned multi-platform image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          revision=$(git rev-parse HEAD)
+          docker buildx build --file Dockerfile.bot --platform linux/amd64,linux/arm64 \
+            --label "org.opencontainers.image.source=$source" \
+            --label "org.opencontainers.image.licenses=MIT" \
+            --label "org.opencontainers.image.revision=$revision" \
+            --label "org.opencontainers.image.version=$IMAGE_VERSION" \
+            --annotation "index:org.opencontainers.image.source=$source" \
+            --annotation "index:org.opencontainers.image.licenses=MIT" \
+            --annotation "index:org.opencontainers.image.revision=$revision" \
+            --annotation "index:org.opencontainers.image.version=$IMAGE_VERSION" \
+            --tag "$IMAGE_NAME:$IMAGE_VERSION" --push .
+          docker buildx imagetools inspect "$IMAGE_NAME:$IMAGE_VERSION"

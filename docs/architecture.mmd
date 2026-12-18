@@ -1,0 +1,58 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "DejaVu Sans, sans-serif"
+  themeVariables:
+    background: '#f7faff'
+    fontFamily: 'DejaVu Sans, sans-serif'
+    fontSize: '18px'
+    primaryColor: '#ffffff'
+    primaryTextColor: '#182844'
+    primaryBorderColor: '#96adc8'
+    lineColor: '#58718f'
+    edgeLabelBackground: '#f7faff'
+    clusterBkg: '#eef4fb'
+    clusterBorder: '#b7c8df'
+  flowchart:
+    htmlLabels: false
+    curve: linear
+    nodeSpacing: 24
+    rankSpacing: 30
+    padding: 12
+---
+flowchart TB
+  accTitle: Open Evidence Workbench architecture
+  accDescr: Three flows for private Telegram messages, public source search, and offline evidence review.
+  subgraph Telegram["01 · Telegram"]
+    direction LR
+    Chat["Private chat"] <--> TApi["Telegram Bot API"]
+    TApi <--> Gateway["JavaScript gateway"]
+    N8n["n8n: poll, search, reply"] --> Gateway
+  end
+  subgraph Discovery["02 · Public source search"]
+    direction LR
+    Entry["CLI or gateway"] --> Topic["Topic search"]
+    Entry --> Professional["Name + affiliation"]
+    Topic --> Wiki["Wikipedia"]
+    Topic --> Archive["Local Telegram JSON"]
+    Topic --> Research["Crossref and DataCite"]
+    Professional --> Research
+  end
+  subgraph Evidence["03 · Offline evidence review"]
+    direction LR
+    Inputs["Case JSON and TXT"] --> Review["JavaScript case review"]
+    Review --> Bundle["Reports and SHA-256 manifest"]
+    Bundle --> Audit["Python bundle audit"]
+  end
+  Telegram ~~~ Discovery
+  Discovery ~~~ Evidence
+  classDef entry fill:#ddeaff,stroke:#5078af,color:#122746,stroke-width:1.5px
+  classDef public fill:#e2f4ee,stroke:#4d8c81,color:#153b38,stroke-width:1.5px
+  classDef output fill:#eee9fb,stroke:#8266ad,color:#32204c,stroke-width:1.5px
+  class Gateway,N8n entry
+  class Topic,Professional,Research public
+  class Bundle,Audit output
+  style Telegram fill:#eef4fb,stroke:#b2c6e5,stroke-width:1.5px
+  style Discovery fill:#eef7f4,stroke:#a9ccc0,stroke-width:1.5px
+  style Evidence fill:#f4f0fc,stroke:#c9b9e6,stroke-width:1.5px

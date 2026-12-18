@@ -2,13 +2,13 @@
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
 
-[Architecture](#architecture) | [First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+[Architecture](#architecture) | [Releases](https://github.com/Madi007234/open-evidence-workbench/releases) | [Container package](docs/container-package.md) | [First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
 
 ## Architecture
 
-![Architecture diagram showing the private Telegram entry point, public source search, and offline evidence review](docs/architecture.svg)
+![Mermaid architecture diagram of the private Telegram entry point, public source search, and offline evidence review](docs/architecture.svg)
 
-The JavaScript gateway holds the bot token and n8n coordinates requests. The JavaScript CLI can run searches or build a case report. A separate Python audit rechecks the saved report against the original case and files. Catalog search and Telegram messaging use the network, but analysis, report generation and auditing do not. [Open the diagram on its own](docs/architecture.svg).
+The JavaScript gateway holds the bot token and n8n coordinates requests. The JavaScript CLI can run searches or build a case report. A separate Python audit rechecks the saved report against the original case and files. Catalog search and Telegram messaging use the network, but analysis, report generation and auditing do not. [Open the diagram](docs/architecture.svg) | [Edit the Mermaid source](docs/architecture.mmd)
 
 ## Find public material by topic
 

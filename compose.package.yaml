@@ -1,0 +1,3 @@
+services:
+  gateway:
+    image: ghcr.io/madi007234/open-evidence-workbench:0.5.0
