@@ -6,7 +6,7 @@
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
 
-[Architecture](#architecture) | [Releases](https://github.com/Madi007234/vestigraf/releases) | [Container package](docs/container-package.md) | [Python audit](#audit-a-report-with-python) | [Offline demo](#run-the-offline-demo) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+[Demo](#run-the-offline-demo) · [Architecture](#architecture) · [Telegram](#use-it-from-telegram-with-n8n) · [Releases](https://github.com/Madi007234/vestigraf/releases)
 
 ## Architecture
 
