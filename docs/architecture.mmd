@@ -3,17 +3,20 @@ config:
   theme: base
   look: classic
   fontFamily: "DejaVu Sans, sans-serif"
+  darkMode: true
   themeVariables:
-    background: '#f7faff'
+    background: '#0b1220'
     fontFamily: 'DejaVu Sans, sans-serif'
     fontSize: '18px'
-    primaryColor: '#ffffff'
-    primaryTextColor: '#182844'
-    primaryBorderColor: '#96adc8'
-    lineColor: '#58718f'
-    edgeLabelBackground: '#f7faff'
-    clusterBkg: '#eef4fb'
-    clusterBorder: '#b7c8df'
+    primaryColor: '#202e47'
+    primaryTextColor: '#eaf2ff'
+    primaryBorderColor: '#536787'
+    lineColor: '#93a8ca'
+    edgeLabelBackground: '#0b1220'
+    titleColor: '#ebf3ff'
+    textColor: '#eaf2ff'
+    clusterBkg: '#15233b'
+    clusterBorder: '#3c5376'
   flowchart:
     htmlLabels: false
     curve: linear
@@ -43,16 +46,18 @@ flowchart TB
     direction LR
     Inputs["Case JSON and TXT"] --> Review["JavaScript case review"]
     Review --> Bundle["Reports and SHA-256 manifest"]
-    Bundle --> Audit["Python bundle audit"]
+    Bundle --> Audit["Python audit_bundle.py"]
   end
   Telegram ~~~ Discovery
   Discovery ~~~ Evidence
-  classDef entry fill:#ddeaff,stroke:#5078af,color:#122746,stroke-width:1.5px
-  classDef public fill:#e2f4ee,stroke:#4d8c81,color:#153b38,stroke-width:1.5px
-  classDef output fill:#eee9fb,stroke:#8266ad,color:#32204c,stroke-width:1.5px
+  classDef entry fill:#233d62,stroke:#6996ce,color:#edf4ff,stroke-width:1.5px
+  classDef public fill:#1b403f,stroke:#55a69e,color:#e2fff8,stroke-width:1.5px
+  classDef output fill:#352b57,stroke:#9076bc,color:#f3ecff,stroke-width:1.5px
   class Gateway,N8n entry
   class Topic,Professional,Research public
-  class Bundle,Audit output
-  style Telegram fill:#eef4fb,stroke:#b2c6e5,stroke-width:1.5px
-  style Discovery fill:#eef7f4,stroke:#a9ccc0,stroke-width:1.5px
-  style Evidence fill:#f4f0fc,stroke:#c9b9e6,stroke-width:1.5px
+  class Bundle output
+  classDef python fill:#26334c,stroke:#f4ce62,color:#fff0b5,stroke-width:2.5px
+  class Audit python
+  style Telegram fill:#15233b,stroke:#47648d,stroke-width:1.5px
+  style Discovery fill:#142d31,stroke:#477578,stroke-width:1.5px
+  style Evidence fill:#231d3b,stroke:#5d4b82,stroke-width:1.5px
