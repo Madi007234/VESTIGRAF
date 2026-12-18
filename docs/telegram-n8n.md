@@ -1,4 +1,4 @@
-# Run private Telegram search with n8n
+# Run Vestigraf in a private Telegram chat
 
 This Compose stack runs n8n and the search gateway on your computer. The import is inactive. n8n handles update IDs and readiness flags. The gateway handles bot messages and search. Only the local editor port is published.
 
@@ -41,6 +41,10 @@ docker compose ps
 Use --quiet for Compose validation, plain config prints resolved secrets. Open [http://127.0.0.1:5678](http://127.0.0.1:5678) and create your local owner account. In a new workflow, choose **Import from File** from the editor menu and import [evidence-telegram.json](../workflows/evidence-telegram.json). Save the draft and publish the workflow to start the schedule. It polls every 30 seconds and only replies after an allowed update produces a ready result. Use only one running poller for your bot token.
 
 **Manual check is not a dry run.** Executing it with real secrets can reply to a pending private message. For tests that never send anything, use the static tests below. Do not allow other editors or import untrusted workflows. The n8n environment read is enabled so its HTTP nodes can use the shared gateway token. The Telegram token is not passed to n8n and is not in the workflow file. The gateway has no host port.
+
+### Check the live connection
+
+Open your bot's private chat and send `/start`. After the next poll, you should see a command list. Then send `/search public transport`. A result includes links to the public catalogs that responded. If nothing arrives after a minute, check that the workflow is published and has a successful scheduled run, and that the chat ID matches your pairing result. Keep the host awake while the bot is meant to answer.
 
 ### Commands
 
