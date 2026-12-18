@@ -29,6 +29,16 @@ Import the [n8n workflow](workflows/evidence-telegram.json) to run the same topi
 
 The gateway keeps the bot token out of n8n and accepts one configured private chat. The stack starts locally, not as a hosted service. It needs a real bot token from [BotFather](https://core.telegram.org/bots/tutorial), a paired chat ID and Docker Compose. Do not paste the token into a workflow, commit it, or share it in chat.
 
+## Check public professional publications
+
+Use `/professional Full name | Institution` in the private bot, or use the CLI below. This checks Crossref and DataCite. A paper only appears if the exact normalized name and institution appear on the same author record. It does not show unverified same-name matches.
+
+```sh
+node src/cli.js professional "Aida Example" "Example University" university.example
+```
+
+The example name and domain are fictional. If provided, an official institution domain produces manual links to search that site for a profile and interviews. Those links are not verified results, and the bot does not open the sites or search social accounts. See the [professional search guide](docs/professional-search.md).
+
 ## First run
 
 Install Node.js 22 or later. Download this repository from **Code > Download ZIP**, extract it, and open a terminal in the folder with `package.json`. There are no npm dependencies.

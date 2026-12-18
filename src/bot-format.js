@@ -1,4 +1,4 @@
-export const helpText='Send a public topic, or use /search public transport. Results cover Wikipedia, Crossref, DataCite and, if configured, one local export of a public Telegram channel. This is not a personal lookup tool or a global Telegram search.'
+export const helpText='Send a public topic, or use /search public transport. Results cover Wikipedia, Crossref, DataCite and, if configured, one local export of a public Telegram channel. For published work use /professional Full name | Institution. This is not a personal lookup tool or a global Telegram search.'
 
 function slice(value, max) {
   let text=value.slice(0,max)
@@ -48,4 +48,30 @@ export function formatBotReport(report) {
   }
   if (!added) lines.push('No public results were returned. Try a more specific public topic.')
   return [...lines,footer].join('\n\n')
+}
+
+export function formatProfessionalReport(r) {
+ const lines=['Professional publications: '+label(r?.name,90)+' | '+label(r?.organization,120)]
+ const items=Array.isArray(r?.items)?r.items:[]
+ for(const x of items.slice(0,4)){
+  const title=label(x?.title,160),url=publicLink(x?.url)
+  if(!title||!url.startsWith('https://doi.org/'))continue
+  const catalogs=Array.isArray(x.catalogs)?x.catalogs.filter(a=>a==='crossref'||a==='datacite').map(a=>labels[a]):[]
+  lines.push(title+(x.year?' ('+x.year+')':'')+' '+catalogs.join(', ')+'\n'+url)
+ }
+ if(lines.length===1)lines.push('No publication with the exact name and affiliation was found in the checked records.')
+ const uncertain=(r?.uncertainties?.missing_or_other_affiliation??0)+(r?.uncertainties?.multiple_matching_authors??0)
+ if(uncertain)lines.push('Excluded '+uncertain+' same-name records without a unique matching affiliation.')
+ const failed=(Array.isArray(r?.sources)?r.sources:[]).filter(x=>x.status==='unavailable'&&['crossref','datacite'].includes(x.name))
+ if(failed.length)lines.push('Unavailable: '+failed.map(x=>labels[x.name]).join(', ')+'.')
+ for(const link of (Array.isArray(r?.manual_links)?r.manual_links:[]).slice(0,2)){
+  if(!['profile','interview'].includes(link.kind))continue
+  try {
+   const u=new URL(link.url)
+   if(u.origin==='https://www.google.com'&&u.pathname==='/search'&&!u.username&&!u.password&&!u.hash&&u.href.length<=550)
+    lines.push('Manual institution-site search ('+link.kind+'): '+u.href)
+  }catch{}
+ }
+ lines.push('Publication metadata is not proof of identity or current employment.')
+ return lines.join('\n\n').slice(0,3950)
 }

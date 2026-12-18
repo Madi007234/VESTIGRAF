@@ -42,6 +42,10 @@ Use --quiet for Compose validation, plain config prints resolved secrets. Open [
 
 **Manual check is not a dry run.** Executing it with real secrets can reply to a pending private message. For tests that never send anything, use the static tests below. Do not allow other editors or import untrusted workflows. The n8n environment read is enabled so its HTTP nodes can use the shared gateway token. The Telegram token is not passed to n8n and is not in the workflow file. The gateway has no host port.
 
+### Commands
+
+Use a topic such as `/search public transport` for general search. For publications, use `/professional Full name | Institution`, with an optional third part for the official institution domain. Two catalogs are checked, and the person's name and affiliation must appear in the same contributor record. That is not proof of current employment. The optional links are manual institution-site searches, not verified pages. See the [professional search guide](professional-search.md).
+
 ## 3. Stop or troubleshoot
 
 Run docker compose down to stop both services and preserve their named data volumes. Do not add -v unless you intend to delete your local n8n data and gateway offset. Polling can be stopped independently by unpublishing the workflow. If port 5678 is busy, choose another host port but retain the 127.0.0.1 binding. If authentication fails, set the same EVIDENCE_GATEWAY_TOKEN in both services through .env and recreate the containers. This stack is intended for a local owner, not internet or cloud deployment.

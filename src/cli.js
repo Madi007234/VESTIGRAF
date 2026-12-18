@@ -4,10 +4,18 @@ import {loadCase,verifyCase,json} from './case.js'
 import {analyze} from './analyze.js'
 import {renderHtml,renderMarkdown} from './render.js'
 import {discover} from './discovery.js'
+import {findProfessional} from './professional.js'
 const args=process.argv.slice(2)
 async function main(){
  if(!args.length||args[0]==='--help'){
-  console.log('Usage:\n  node src/cli.js analyze CASE.json OUTPUT-DIRECTORY\n  node src/cli.js verify CASE.json manifest.json\n  node src/cli.js search TOPIC [--lang en|ru|kk] [--limit N] [--telegram-archive FILE] [--offline] [--out FILE]')
+  console.log('Usage:\n  node src/cli.js analyze CASE.json OUTPUT-DIRECTORY\n  node src/cli.js verify CASE.json manifest.json\n  node src/cli.js search TOPIC [--lang en|ru|kk] [--limit N] [--telegram-archive FILE] [--offline] [--out FILE]\n  node src/cli.js professional NAME INSTITUTION [OFFICIAL-DOMAIN]')
+  return
+ }
+ if(args[0]==='professional'){
+  if(args.length<3||args.length>4)throw Error('Use professional NAME INSTITUTION [OFFICIAL-DOMAIN].')
+  const report=await findProfessional({name:args[1],organization:args[2],domain:args[3]})
+  process.stdout.write(json(report))
+  if(report.sources.every(x=>x.status==='unavailable'))process.exitCode=3
   return
  }
  if(args[0]==='search'){

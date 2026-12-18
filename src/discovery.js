@@ -51,12 +51,14 @@ async function boundedJson(response,max){
  }finally{await reader.cancel().catch(()=>{})}
  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks,size)))
 }
+export async function readPublicCatalog(url,fetcher=globalThis.fetch) {
+ const opts={signal:AbortSignal.timeout(7000),redirect:'error',credentials:'omit',headers:{accept:'application/json','user-agent':USER_AGENT}}
+ return boundedJson(await fetcher(url,opts),API_BYTES)
+}
 async function request(name,query,lang,limit,fetcher){
  const c=config(name,query,lang,limit)
  try{
-  const opts={signal:AbortSignal.timeout(7000),redirect:'error',credentials:'omit',headers:{accept:'application/json','user-agent':USER_AGENT}}
-  const response=await fetcher(c.url,opts)
-  return {provider:name,status:'ok',items:c.decode(await boundedJson(response,API_BYTES)).filter(a=>a.title&&a.url).map(a=>({...a,provider:name}))}
+  return {provider:name,status:'ok',items:c.decode(await readPublicCatalog(c.url,fetcher)).filter(a=>a.title&&a.url).map(a=>({...a,provider:name}))}
  }catch(e){
   return {provider:name,status:'unavailable',reason:/^HTTP \d+$|^Provider |^Unexpected provider/.test(e.message??'')?plain(e.message,150):'Request failed or timed out',items:[]}
  }

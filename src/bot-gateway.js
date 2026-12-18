@@ -4,7 +4,8 @@ import {readFile,mkdir,writeFile,rename,rm} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {discover,queryText} from './discovery.js'
-import {formatBotReport,helpText} from './bot-format.js'
+import {findProfessional,professionalCommand} from './professional.js'
+import {formatBotReport,formatProfessionalReport,helpText} from './bot-format.js'
 
 class GatewayError extends Error {
   constructor(status,message) { super(message); this.status=status }
@@ -119,6 +120,10 @@ function routeText(text) {
   if (command) {
     const name=command[1].toLowerCase()
     if (name==='start'||name==='help') return {answer:helpText}
+    if (name==='professional') {
+      try { return {professional:professionalCommand(value.slice(command[0].length).trim())} }
+      catch { return {answer:'Use /professional Full name | Institution | optional official domain. Enter professional information only.'} }
+    }
     if (name!=='search') return {answer:'I do not recognize this command. '+helpText}
   }
   let topic
@@ -128,7 +133,7 @@ function routeText(text) {
   return {topic,lang}
 }
 
-export async function makeGateway({config=gatewayConfig(),telegramFetch=globalThis.fetch,discoverWith=discover}={}) {
+export async function makeGateway({config=gatewayConfig(),telegramFetch=globalThis.fetch,discoverWith=discover,professionalWith=findProfessional}={}) {
   let state=await loadState(config.stateFile)
   let pending=null,busy=false
   const expected=digest('Bearer '+config.gatewayToken)
@@ -173,8 +178,13 @@ export async function makeGateway({config=gatewayConfig(),telegramFetch=globalTh
     if (pending?.id!==id) throw new GatewayError(409,'No matching pending update. Poll again.')
     if (!pending.answer) {
       try {
-        const report=await discoverWith({topic:pending.topic,lang:pending.lang,limit:3,telegram:config.archive})
-        pending.answer=formatBotReport(report)
+        if (pending.professional) {
+          const report=await professionalWith({...pending.professional,limit:4})
+          pending.answer=formatProfessionalReport(report)
+        } else {
+          const report=await discoverWith({topic:pending.topic,lang:pending.lang,limit:3,telegram:config.archive})
+          pending.answer=formatBotReport(report)
+        }
       } catch { throw new GatewayError(502,'Public discovery could not finish. Try again.') }
     }
     pending.ready=true

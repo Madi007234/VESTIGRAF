@@ -42,6 +42,10 @@ async function serve(t,config,steps={}) {
       if (!steps[route]) assert.fail('unexpected mocked Telegram operation: '+route)
       return steps[route](body)
     },
+    professionalWith:async(input)=>{
+      if (!steps.professional) assert.fail('unexpected professional request')
+      return steps.professional(input)
+    },
     discoverWith:async(input)=>{
       searches.push(input)
       if (!steps.discover) assert.fail('unexpected mocked discovery operation')
@@ -230,4 +234,24 @@ test('plain Cyrillic goes to Russian Wikipedia, and Kazakh-specific letters sele
     assert.equal((await a.post('/reply',{update_id:id})).status,200)
   }
   assert.deepEqual(a.searches.map(x=>x.lang),['ru','kk'])
+})
+
+test('authorized professional command goes only to the publications adapter',async t=>{
+  const {config}=await fixture(t)
+  const a=await serve(t,config,{
+    getUpdates:()=>success([update(25,'/professional Aida Example | Example University')]),
+    professional:input=>{
+      assert.deepEqual(input,{name:'Aida Example',organization:'Example University',domain:null,limit:4})
+      return {name:input.name,organization:input.organization,items:[{title:'Public paper',url:'https://doi.org/10.1234/demo',catalogs:['crossref']}],sources:[]}
+    },
+    sendMessage:body=>{
+      assert.match(body.text,/Professional publications/)
+      assert.match(body.text,/https:\/\/doi.org\/10.1234\/demo/)
+      return success({message_id:25})
+    }
+  })
+  assert.equal((await a.post('/poll')).body.update_id,25)
+  assert.equal((await a.post('/search',{update_id:25})).body.ready,true)
+  assert.equal((await a.post('/reply',{update_id:25})).body.acknowledged,true)
+  assert.deepEqual(a.searches,[])
 })
