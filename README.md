@@ -4,7 +4,7 @@
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
 
-[Architecture](#architecture) | [Releases](https://github.com/Madi007234/open-evidence-workbench/releases) | [Container package](docs/container-package.md) | [Python audit](#audit-a-report-with-python) | [First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+[Architecture](#architecture) | [Releases](https://github.com/Madi007234/open-evidence-workbench/releases) | [Container package](docs/container-package.md) | [Python audit](#audit-a-report-with-python) | [Offline demo](#run-the-offline-demo) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
 
 ## Architecture
 
@@ -47,24 +47,23 @@ node src/cli.js professional "Aida Example" "Example University" university.exam
 
 The example name and domain are fictional. If provided, an official institution domain produces manual links to search that site for a profile and interviews. Those links are not verified results, and the bot does not open the sites or search social accounts. See the [professional search guide](docs/professional-search.md).
 
-## First run
+## Run the offline demo
 
-Install Node.js 22 or later. Download this repository from **Code > Download ZIP**, extract it, and open a terminal in the folder with `package.json`. There are no npm dependencies.
-
-| Task | Windows PowerShell | Linux and macOS |
-|---|---|---|
-| Generate the demo | `npm.cmd run demo` | `npm run demo` |
-| Verify the demo snapshots | `npm.cmd run verify` | `npm run verify` |
-| Run the tests | `npm.cmd test` | `npm test` |
-
-Open `out/demo/report.html` in a browser. Nothing is hosted. Case analysis and the HTML report are offline. The HTML has no scripts or remote assets. The demo uses fictional transport notices and reserved `.example` domains.
-
-The output also includes `report.md`, `report.json` and a SHA-256 `manifest.json`. The demo refuses to overwrite an existing output directory. To rerun it without deleting a report, choose another path:
+Install Node.js 22 or later, then download the repository from **Code > Download ZIP** and open a terminal in the extracted folder. Python 3.10 or later is optional for the independent audit. No package install, API key, or Telegram account is needed.
 
 ```sh
-node src/cli.js analyze examples/transit/case.json out/demo-2
-node src/cli.js verify examples/transit/case.json out/demo-2/manifest.json
+node src/cli.js search "public transport" --telegram-archive examples/telegram-public-demo.json --offline --limit 2
+node src/cli.js analyze examples/transit/case.json out/readme-demo
+node src/cli.js verify examples/transit/case.json out/readme-demo/manifest.json
 ```
+
+1. **Search** prints two matching posts from the fictional local archive. [See the example JSON](docs/demo/search.json).
+2. **Analyze** reads a prepared case and its saved sources. Search does not create or populate the case. [Read the generated report on GitHub](docs/demo/report.md), or open `out/readme-demo/report.html` in your browser after running the commands.
+3. **Verify** checks that the case and saved source files still match their manifest. Repeat the demo with a different output path if `out/readme-demo` already exists.
+
+**Optional independent audit.** Run `python3 tools/audit_bundle.py examples/transit/case.json out/readme-demo` on Linux or macOS, or `py -3 tools/audit_bundle.py examples/transit/case.json out/readme-demo` in Windows PowerShell. A successful audit reports `"integrity": "ok"` and lists the independent checks. See [Audit a report with Python](#audit-a-report-with-python) for scope and limitations.
+
+Want to preview the standalone HTML without running the CLI? [Download the generated HTML](docs/demo/report.html) using **Download raw file** on GitHub, then open it locally. It has no scripts or remote assets.
 
 ## What the demo shows
 

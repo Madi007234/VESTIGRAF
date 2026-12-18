@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "query": "public transport",
+  "mode": "offline",
+  "sources": [
+    {
+      "name": "telegram-archive",
+      "status": "ok",
+      "returned": 2
+    }
+  ],
+  "items": [
+    {
+      "provider": "telegram-archive",
+      "kind": "public channel post",
+      "title": "Fictional city transport notices #102",
+      "channel": "Fictional city transport notices",
+      "post_id": 102,
+      "date": "2026-06-25T09:30:00",
+      "excerpt": "Public transport update: Platform 4 opens Monday.",
+      "archive_id": "29c3eba3db8b2fc3108202be0d90617e044176ef4082031ffb11fab527a1a587",
+      "providers": [
+        "telegram-archive"
+      ]
+    },
+    {
+      "provider": "telegram-archive",
+      "kind": "public channel post",
+      "title": "Fictional city transport notices #101",
+      "channel": "Fictional city transport notices",
+      "post_id": 101,
+      "date": "2026-06-20T10:00:00",
+      "excerpt": "Public transport timetable updated for summer service.",
+      "archive_id": "29c3eba3db8b2fc3108202be0d90617e044176ef4082031ffb11fab527a1a587",
+      "providers": [
+        "telegram-archive"
+      ]
+    }
+  ],
+  "note": "Discovery results are leads, not verified evidence. Telegram results come from the selected local export, not global Telegram search."
+}
