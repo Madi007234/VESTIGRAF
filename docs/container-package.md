@@ -1,26 +1,14 @@
-# Run the published gateway container
+# Use the published gateway image
 
-The GitHub package contains only the private Telegram search gateway. n8n remains a separate Compose service. Releases publish a version tag, not a moving latest tag. Use the source files from the same release.
+The image contains the private Telegram gateway, not Node-RED or bot credentials. It runs on Linux AMD64 and ARM64, including Linux containers on Windows and macOS. Download the source archive and use the Compose files from the same [release](https://github.com/Madi007234/vestigraf/releases).
 
-1. Install Docker Desktop on Windows or macOS, or Docker Engine with the Compose plugin on Linux.
-2. Follow [the local setup guide](telegram-n8n.md) to configure your own private Telegram bot and chat ID. Keep TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, and EVIDENCE_GATEWAY_TOKEN in your local .env file.
-3. In a terminal from the extracted release folder, pull and start the packaged gateway:
+Configure the bot and pair your private chat as shown in the [Node-RED guide](telegram-node-red.md). In that guide, replace the gateway build step with these commands:
 
-~~~sh
-docker compose -f compose.yaml -f compose.package.yaml pull gateway
-docker compose -f compose.yaml -f compose.package.yaml up -d --no-build
-~~~
+```sh
+docker compose -p vestigraf -f compose.yaml -f compose.package.yaml pull gateway
+docker compose -p vestigraf -f compose.yaml -f compose.package.yaml up -d --no-build gateway
+```
 
-The first command checks package availability. GitHub may require sign-in or an owner visibility change if the package is private. Do not put registry credentials in the project. Only the n8n editor is reachable from the host. Open http://127.0.0.1:5678 and import the supplied workflow. To use the local Dockerfile instead of the package, follow the original Compose instructions in the local setup guide.
+Then start Node-RED as described in the guide. The package is versioned and there is no moving `latest` tag. If you cannot pull it, use the local build instructions instead. Do not save registry credentials or Telegram secrets in the project.
 
-## По-русски
-
-Скачай исходники релиза, заполни локальный .env по инструкции и запусти две команды выше. Пакет содержит только шлюз Telegram, n8n запускается отдельно. Для работы бота нужны твой токен и ID приватного чата. Они не входят в образ. Если GitHub не разрешает скачать образ, проверь права доступа к пакету или используй локальную сборку из основной инструкции.
-
-To stop and retain local state:
-
-~~~sh
-docker compose -f compose.yaml -f compose.package.yaml down
-~~~
-
-Do not add -v unless you intend to erase local state.
+The older [n8n workflow](telegram-n8n.md) is optional. Never run it at the same time as Node-RED for the same bot.

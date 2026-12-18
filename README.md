@@ -67,6 +67,8 @@ node src/cli.js verify examples/transit/case.json out/readme-demo/manifest.json
 
 Want to preview the standalone HTML without running the CLI? [Download the generated HTML](docs/demo/report.html) using **Download raw file** on GitHub, then open it locally. It has no scripts or remote assets.
 
+See [Windows, Linux and macOS setup](docs/platforms.md) for platform commands and the GitHub Actions checks.
+
 ## What the demo shows
 
 - An official notice and a newsletter reuse the same wording. The report counts them as one source group, not two. Separate meeting notes provide a second group for the platform claim.
