@@ -23,6 +23,12 @@ Without `--offline`, this same command includes the three public catalogs. The a
 
 Search results are leads. Open the original publication yourself, save the material you can cite, then put it into a case for the quote, grouping and integrity checks below. For exact input limits and examples, see [Public search](docs/public-search.md).
 
+## Use it from Telegram with n8n
+
+Import the [n8n workflow](workflows/evidence-telegram.json) to run the same topic search from your private Telegram chat. The workflow checks for a new update, runs the search, then sends one reply. It doesn't search Telegram's global history. To include public posts, mount a local public channel export as described in the [Telegram and n8n setup guide](docs/telegram-n8n.md).
+
+The gateway keeps the bot token out of n8n and accepts one configured private chat. The stack starts locally, not as a hosted service. It needs a real bot token from [BotFather](https://core.telegram.org/bots/tutorial), a paired chat ID and Docker Compose. Do not paste the token into a workflow, commit it, or share it in chat.
+
 ## First run
 
 Install Node.js 22 or later. Download this repository from **Code > Download ZIP**, extract it, and open a terminal in the folder with `package.json`. There are no npm dependencies.
