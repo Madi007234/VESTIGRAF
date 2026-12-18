@@ -37,8 +37,11 @@ test('requests use the local gateway bearer contract and only update IDs', () =>
   assert.ok(urls.slice(1).every(n=>n.parameters.jsonBody==='={{ JSON.stringify({ update_id: $json.update_id }) }}'));
   assert.doesNotMatch(JSON.stringify(w),/TELEGRAM_(?:BOT_TOKEN|CHAT_ID)/);
 });
-test('stack publishes only loopback n8n, separates bot secrets and persists local state', () => {
-  const [gateway,n8n] = read('../compose.yaml').split(/\n  n8n:\n/);
+for (const [label, ending] of [['LF', '\n'], ['CRLF', '\r\n']]) {
+ test(`stack isolates the gateway and publishes only loopback n8n with ${label}`, () => {
+  const compose = read('../compose.yaml').replace(/\r?\n/g, ending);
+  const [gateway, n8n] = compose.split(/\r?\n  n8n:\r?\n/);
+  assert.ok(gateway && n8n, 'expected distinct gateway and n8n blocks');
   assert.doesNotMatch(gateway,/^\s+ports:/m);
   assert.match(gateway,/EVIDENCE_GATEWAY_HOST: 0\.0\.0\.0/);
   assert.match(gateway,/EVIDENCE_GATEWAY_PORT: "3098"/);
@@ -49,3 +52,4 @@ test('stack publishes only loopback n8n, separates bot secrets and persists loca
   assert.match(read('../Dockerfile.bot'),/USER node/);
   assert.match(read('../.gitignore'),/^\.env$/m);
 });
+}
