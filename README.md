@@ -1,3 +1,5 @@
+![White fox mask and red cherry blossoms on black](docs/cover.png)
+
 # Open Evidence Workbench
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
@@ -95,3 +97,7 @@ Python has no additional package dependencies. The integration tests need Node t
 - [Repository Readiness Agent](https://github.com/Madi007234/repository-readiness-agent): adapted its dependency-free test and CI setup, with Windows, Linux and macOS jobs.
 
 Tests cover a real CLI run, reprints, conflicting and missing evidence, exact quote checks, malicious-looking text rendered as text, and integrity mismatches. The search tests use local fixtures and mocked public API responses. No network calls are made by the tests.
+
+---
+
+built with ❤️ by mjk
