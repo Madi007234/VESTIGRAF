@@ -18,3 +18,4 @@ jobs:
       - run: npm test
       - run: npm run demo
       - run: npm run verify
+      - run: node src/cli.js search "public transport" --telegram-archive examples/telegram-public-demo.json --offline

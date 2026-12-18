@@ -4,6 +4,25 @@ Review a set of public documents without counting a reprint as a second source. 
 
 [First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
 
+## Find public material by topic
+
+```sh
+node src/cli.js search "public transport" --limit 3
+node src/cli.js search "общественный транспорт" --lang ru --limit 3 --out search.json
+```
+
+The search queries Wikipedia, Crossref and DataCite without API keys. It returns titles, links and DOI metadata where available. If one service fails, the other results remain in the output. These catalogs have their own coverage and rate limits. They are not a full web index.
+
+To add posts from one public Telegram channel, export that channel only as JSON in Telegram Desktop. Pass the local file with `--telegram-archive` or try the fictional sample:
+
+```sh
+node src/cli.js search "public transport" --telegram-archive examples/telegram-public-demo.json --offline
+```
+
+Without `--offline`, this same command includes the three public catalogs. The archive is never sent to them. The tool does not connect to Telegram or search its global history. It rejects account-wide dumps and private chats, and does not return sender identities. Use public topics, not personal identifiers.
+
+Search results are leads. Open the original publication yourself, save the material you can cite, then put it into a case for the quote, grouping and integrity checks below. For exact input limits and examples, see [Public search](docs/public-search.md).
+
 ## First run
 
 Install Node.js 22 or later. Download this repository from **Code > Download ZIP**, extract it, and open a terminal in the folder with `package.json`. There are no npm dependencies.
@@ -14,7 +33,7 @@ Install Node.js 22 or later. Download this repository from **Code > Download ZIP
 | Verify the demo snapshots | `npm.cmd run verify` | `npm run verify` |
 | Run the tests | `npm.cmd test` | `npm test` |
 
-Open `out/demo/report.html` in a browser. Nothing is hosted. The HTML has no scripts or remote assets. The demo uses fictional transport notices and reserved `.example` domains.
+Open `out/demo/report.html` in a browser. Nothing is hosted. Case analysis and the HTML report are offline. The HTML has no scripts or remote assets. The demo uses fictional transport notices and reserved `.example` domains.
 
 The output also includes `report.md`, `report.json` and a SHA-256 `manifest.json`. The demo refuses to overwrite an existing output directory. To rerun it without deleting a report, choose another path:
 
@@ -41,4 +60,4 @@ The tool does not download the URLs, search for people, interrogate systems, or 
 - [IT Risk Register](https://github.com/Madi007234/it-risk-register): adapted its dated review-queue pattern so overdue claims surface before lower priority items.
 - [Repository Readiness Agent](https://github.com/Madi007234/repository-readiness-agent): adapted its dependency-free test and CI setup, with Windows, Linux and macOS jobs.
 
-Tests cover a real CLI run, reprints, conflicting and missing evidence, exact quote checks, malicious-looking text rendered as text, and integrity mismatches. No network calls are made by the tests.
+Tests cover a real CLI run, reprints, conflicting and missing evidence, exact quote checks, malicious-looking text rendered as text, and integrity mismatches. The search tests use local fixtures and mocked public API responses. No network calls are made by the tests.

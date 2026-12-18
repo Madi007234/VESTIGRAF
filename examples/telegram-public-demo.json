@@ -1,0 +1,10 @@
+{
+  "name": "Fictional city transport notices",
+  "type": "public_channel",
+  "id": 12345,
+  "messages": [
+    {"id": 101, "type": "message", "date": "2026-06-20T10:00:00", "text": "Public transport timetable updated for summer service."},
+    {"id": 102, "type": "message", "date": "2026-06-25T09:30:00", "text": ["Public ", {"type": "bold", "text": "transport"}, " update: Platform 4 opens Monday."]},
+    {"id": 103, "type": "message", "date": "2026-06-26T09:15:00", "text": "Opening hours at the local library."}
+  ]
+}
