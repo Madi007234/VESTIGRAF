@@ -33,3 +33,13 @@ node src/cli.js search "public transport" --telegram-archive examples/telegram-p
 ```
 
 Вместо примера укажи файл экспорта публичного канала из Telegram Desktop. Экспорт всего аккаунта и личные чаты не поддерживаются. Убери `--offline`, если нужны результаты публичных каталогов и Telegram в одном JSON. В интернет уйдёт только тема, не файл Telegram. Для сохранения добавь `--out search.json`. Существующий JSON не перезаписывается.
+
+
+## Две части проекта: JavaScript и Python
+
+JavaScript отвечает за поисковые команды, шлюз Telegram и генерацию отчёта. После `npm run demo` (на Windows: `npm.cmd run demo`) можно отдельно проверить JSON-отчёт на Python 3.10 или новее:
+
+- **Windows:** `py -3 tools/audit_bundle.py examples/transit/case.json out/demo`
+- **Linux и macOS:** `python3 tools/audit_bundle.py examples/transit/case.json out/demo`
+
+Проверка сверяет SHA-256 исходных файлов и строки, на которых найдены цитаты. Она не требует сторонних библиотек и не отправляет данные в сеть. HTML и Markdown этим скриптом не проверяются. Схема находится в [README](../README.md#architecture).

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 922" role="img" aria-labelledby="title description">
+  <title id="title">Open Evidence Workbench architecture</title>
+  <desc id="description">Three workflows. Telegram messages pass between a private chat, the Telegram Bot API and an owner-only gateway orchestrated by n8n. The CLI and gateway share topic search and professional publication search. The separate offline case review reads saved text, and produces reports and a SHA-256 manifest. A separate Python audit checks the JSON bundle against the original case and snapshots.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4.5 0 9Z" fill="#8195bb"/>
+    </marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .title{fill:#f5f8ff;font-size:42px;font-weight:700;letter-spacing:-1.5px}
+      .sub{fill:#a6b6d5;font-size:19px}
+      .number{font-size:18px;font-weight:700}
+      .section{fill:#ebf3ff;font-size:23px;font-weight:700}
+      .heading{fill:#f5f8ff;font-size:23px;font-weight:700}
+      .body{fill:#afbdd7;font-size:18px}
+      .file{fill:#9aaccd;font-family:Consolas,"Courier New",monospace;font-size:16px}
+      .tag{fill:#ced9ef;font-size:15px;font-weight:700;letter-spacing:.8px}
+      .note{fill:#a6b6d5;font-size:17px}
+      .panel{fill:#141e34;stroke:#30415e;stroke-width:1.5}
+      .card{fill:#202d48;stroke:#455a81;stroke-width:1.4}
+      .edge{fill:none;stroke:#8195bb;stroke-width:2;marker-end:url(#arrow)}
+      .both{marker-start:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect width="1200" height="922" rx="28" fill="#0e1729"/>
+  <text class="title" x="42" y="65">Open Evidence Workbench</text>
+  <text class="sub" x="44" y="97">How Telegram, public search and offline evidence review fit together</text>
+  <rect x="984" y="36" width="172" height="32" rx="16" fill="#23314c"/>
+  <text class="tag" x="1070" y="57" text-anchor="middle">ARCHITECTURE</text>
+
+  <g id="telegram-flow">
+    <rect class="panel" x="38" y="124" width="1124" height="205" rx="18"/>
+    <rect x="62" y="145" width="36" height="27" rx="7" fill="#29426b"/>
+    <text class="number" x="80" y="164" text-anchor="middle" fill="#c5deff">01</text>
+    <text class="section" x="110" y="165">Telegram entry point</text>
+
+    <rect class="card" x="62" y="186" width="226" height="84" rx="12"/>
+    <text class="heading" x="78" y="218">Private chat</text>
+    <text class="body" x="78" y="247">One allowed chat ID</text>
+
+    <rect class="card" x="343" y="186" width="226" height="84" rx="12"/>
+    <text class="heading" x="359" y="218">Telegram Bot API</text>
+    <text class="body" x="359" y="247">Updates and replies</text>
+
+    <rect x="624" y="186" width="226" height="84" rx="12" fill="#213b62" stroke="#5a87c6" stroke-width="1.4"/>
+    <text class="heading" x="640" y="218">Bot gateway</text>
+    <text class="file" x="640" y="247">bot-gateway.js</text>
+
+    <rect class="card" x="905" y="186" width="226" height="84" rx="12"/>
+    <text class="heading" x="921" y="218">n8n workflow</text>
+    <text class="body" x="921" y="247">Poll, search, reply</text>
+
+    <path class="edge both" d="M299 229H331"/>
+    <path class="edge both" d="M581 229H612"/>
+    <path class="edge" d="M894 229H861"/>
+    <text class="note" x="63" y="303">Private pairing is a one-time setup. The Telegram bot token stays in the gateway, not in n8n.</text>
+  </g>
+
+  <g id="discovery-flow">
+    <rect class="panel" x="38" y="346" width="1124" height="251" rx="18"/>
+    <rect x="62" y="366" width="36" height="27" rx="7" fill="#234f53"/>
+    <text class="number" x="80" y="385" text-anchor="middle" fill="#c0f4ea">02</text>
+    <text class="section" x="110" y="386">Search and source discovery</text>
+
+    <rect x="62" y="428" width="248" height="105" rx="12" fill="#1b3940" stroke="#4e9591" stroke-width="1.4"/>
+    <text class="heading" x="78" y="464">CLI or bot gateway</text>
+    <text class="body" x="78" y="491">Selects the search mode</text>
+    <text class="file" x="78" y="517">search / professional</text>
+
+    <rect class="card" x="371" y="405" width="315" height="72" rx="12"/>
+    <text class="heading" x="387" y="434">Topic discovery</text>
+    <text class="file" x="387" y="460">discovery.js</text>
+
+    <rect class="card" x="371" y="497" width="315" height="72" rx="12"/>
+    <text class="heading" x="387" y="526">Professional lookup</text>
+    <text class="body" x="387" y="552">Exact name and affiliation</text>
+
+    <rect class="card" x="766" y="405" width="365" height="72" rx="12"/>
+    <text class="heading" x="783" y="434">Local Telegram export</text>
+    <text class="body" x="783" y="460">Optional public channel JSON</text>
+
+    <rect class="card" x="766" y="497" width="365" height="72" rx="12"/>
+    <text class="heading" x="783" y="526">Public catalogs</text>
+    <text class="body" x="783" y="552">Wikipedia, Crossref, DataCite</text>
+
+    <path class="edge" d="M310 481H340V441H359"/>
+    <path class="edge" d="M340 481V533H359"/>
+    <path class="edge" d="M686 432H754"/>
+    <path class="edge" d="M686 458H720V513H754"/>
+    <path class="edge" d="M686 544H754"/>
+    <text class="note" x="783" y="588">Professional mode: Crossref and DataCite.</text>
+  </g>
+
+  <g id="offline-flow">
+    <rect class="panel" x="38" y="614" width="1124" height="269" rx="18"/>
+    <rect x="62" y="634" width="36" height="27" rx="7" fill="#4c3c69"/>
+    <text class="number" x="80" y="653" text-anchor="middle" fill="#e7d7ff">03</text>
+    <text class="section" x="110" y="654">Offline evidence review</text>
+    <text class="tag" x="1129" y="654" text-anchor="end">NO NETWORK REQUESTS</text>
+
+    <rect class="card" x="62" y="677" width="226" height="102" rx="12"/>
+    <text class="heading" x="78" y="709">Local inputs</text>
+    <text class="body" x="78" y="736">Case JSON</text>
+    <text class="body" x="78" y="759">Saved TXT snapshots</text>
+
+    <rect class="card" x="343" y="677" width="226" height="102" rx="12"/>
+    <text class="heading" x="359" y="709">Case loader</text>
+    <text class="body" x="359" y="736">Validates files</text>
+    <text class="body" x="359" y="759">Records file hashes</text>
+
+    <rect class="card" x="624" y="677" width="226" height="102" rx="12"/>
+    <text class="heading" x="640" y="709">Claim review</text>
+    <text class="body" x="640" y="736">Checks exact quotes</text>
+    <text class="body" x="640" y="759">Groups similar sources</text>
+
+    <rect x="905" y="677" width="226" height="102" rx="12" fill="#342a54" stroke="#7c66a6" stroke-width="1.4"/>
+    <text class="heading" x="921" y="709">Outputs</text>
+    <text class="body" x="921" y="736">HTML, Markdown, JSON</text>
+    <text class="body" x="921" y="759">SHA-256 manifest</text>
+
+    <path class="edge" d="M299 728H331"/>
+    <path class="edge" d="M580 728H612"/>
+    <path class="edge" d="M861 728H893"/>
+    <path class="edge" d="M1018 779V796"/>
+    <rect x="624" y="805" width="507" height="57" rx="12" fill="#263e56" stroke="#6798bc" stroke-width="1.4"/>
+    <text class="heading" x="640" y="830">Python bundle audit</text>
+    <text class="body" x="640" y="852">Rechecks hashes and citation lines</text>
+    <text class="note" x="63" y="824">JavaScript creates the report from saved files.</text>
+    <text class="note" x="63" y="849">Python checks the JSON bundle independently.</text>
+  </g>
+</svg>

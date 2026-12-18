@@ -19,3 +19,18 @@ jobs:
       - run: npm run demo
       - run: npm run verify
       - run: node src/cli.js search "public transport" --telegram-archive examples/telegram-public-demo.json --offline
+  python-audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s tests_python

@@ -4,3 +4,6 @@ node_modules/
 *.log
 
 compose.override.yaml
+
+__pycache__/
+*.pyc

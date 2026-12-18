@@ -2,7 +2,13 @@
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
 
-[First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+[Architecture](#architecture) | [First run](#first-run) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+
+## Architecture
+
+![Architecture diagram showing the private Telegram entry point, public source search, and offline evidence review](docs/architecture.svg)
+
+The JavaScript gateway holds the bot token and n8n coordinates requests. The JavaScript CLI can run searches or build a case report. A separate Python audit rechecks the saved report against the original case and files. Catalog search and Telegram messaging use the network, but analysis, report generation and auditing do not. [Open the diagram on its own](docs/architecture.svg).
 
 ## Find public material by topic
 
@@ -69,6 +75,18 @@ node src/cli.js verify examples/transit/case.json out/demo-2/manifest.json
 Copy `examples/transit` into a new local folder. Store public text snapshots inside its `sources/` directory, update `case.json`, then run the CLI with that case and a new output path. Record when you saved the document, who published it, and which public address it came from. The examples and [case format](docs/case-format.md) show how to link each claim to the exact words you reviewed.
 
 The tool does not download the URLs, search for people, interrogate systems, or decide whether claims are true. The reviewer gives each quote its stance. A matching hash verifies bytes against an earlier manifest, not authorship or authenticity. Store the original manifest separately if you need a dependable comparison.
+
+## Audit a report with Python
+
+The JavaScript CLI generates the report. The independent Python 3.10+ tool checks the case and snapshot hashes, verifies the copied citations and their line numbers, and validates claim summaries against the groups recorded in the JSON report. It does not rerun the source grouping algorithm, judge truth, or verify the HTML and Markdown exports.
+
+| Task | Windows PowerShell | Linux and macOS |
+|---|---|---|
+| Generate the demo with JavaScript | `npm.cmd run demo` | `npm run demo` |
+| Audit the bundle with Python | `py -3 tools/audit_bundle.py examples/transit/case.json out/demo` | `python3 tools/audit_bundle.py examples/transit/case.json out/demo` |
+| Run the Python integration tests | `py -3 -m unittest discover -s tests_python` | `python3 -m unittest discover -s tests_python` |
+
+Python has no additional package dependencies. The integration tests need Node to produce the JavaScript report they audit.
 
 ## Reused from the existing projects
 
