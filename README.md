@@ -1,10 +1,12 @@
 ![White fox mask and red cherry blossoms on black](docs/cover.png)
 
-# Open Evidence Workbench
+# Vestigraf
+
+*Vestige + graph. Follow the source behind a claim.*
 
 Review a set of public documents without counting a reprint as a second source. The tool checks whether each quoted passage appears in the saved file, groups likely related publications, and keeps contradictory or missing evidence in a review queue.
 
-[Architecture](#architecture) | [Releases](https://github.com/Madi007234/open-evidence-workbench/releases) | [Container package](docs/container-package.md) | [Python audit](#audit-a-report-with-python) | [Offline demo](#run-the-offline-demo) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
+[Architecture](#architecture) | [Releases](https://github.com/Madi007234/vestigraf/releases) | [Container package](docs/container-package.md) | [Python audit](#audit-a-report-with-python) | [Offline demo](#run-the-offline-demo) | [Example report](docs/example-report.md) | [Как запустить](docs/README.ru.md) | [Case format](docs/case-format.md)
 
 ## Architecture
 
@@ -34,6 +36,8 @@ Search results are leads. Open the original publication yourself, save the mater
 ## Use it from Telegram with n8n
 
 Import the [n8n workflow](workflows/evidence-telegram.json) to run the same topic search from your private Telegram chat. The workflow checks for a new update, runs the search, then sends one reply. It doesn't search Telegram's global history. To include public posts, mount a local public channel export as described in the [Telegram and n8n setup guide](docs/telegram-n8n.md).
+
+[@VestigrafBot](https://t.me/VestigrafBot) is the project owner's private instance, not a hosted demo. To run a copy for yourself, follow the setup guide with your own bot token.
 
 The gateway keeps the bot token out of n8n and accepts one configured private chat. The stack starts locally, not as a hosted service. It needs a real bot token from [BotFather](https://core.telegram.org/bots/tutorial), a paired chat ID and Docker Compose. Do not paste the token into a workflow, commit it, or share it in chat.
 
