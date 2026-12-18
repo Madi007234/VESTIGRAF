@@ -1,4 +1,4 @@
-# Как запустить Open Evidence Workbench
+# Как запустить Vestigraf
 
 1. Установи Node.js версии 22 или новее. В терминале проверь `node -v`.
 2. На GitHub нажми **Code > Download ZIP**, распакуй архив и открой папку с `package.json`.
@@ -43,3 +43,7 @@ JavaScript отвечает за поисковые команды, шлюз Tel
 - **Linux и macOS:** `python3 tools/audit_bundle.py examples/transit/case.json out/demo`
 
 Проверка сверяет SHA-256 исходных файлов и строки, на которых найдены цитаты. Она не требует сторонних библиотек и не отправляет данные в сеть. HTML и Markdown этим скриптом не проверяются. Схема находится в [README](../README.md#architecture).
+
+## Telegram
+
+[Инструкция по запуску через Docker и n8n](telegram-n8n.md#по-русски-запуск). Для своего экземпляра бота нужен токен BotFather. Офлайн-демо работает без Telegram и Docker.
